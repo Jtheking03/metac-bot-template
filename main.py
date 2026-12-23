@@ -769,8 +769,8 @@ if __name__ == "__main__":
         # https://www.metaculus.com/tournament/bot-testing-area/
         template_bot.skip_previously_forecasted_questions = False
         forecast_reports = asyncio.run(
-            template_bot.forecast_on_tournament(
-                "bot-testing-area", return_exceptions=True
+            template_bot.forecast_questions(
+                client.get_all_open_questions_from_tournament("bot-testing-area")[:2], return_exceptions=True
             )
         )
 
