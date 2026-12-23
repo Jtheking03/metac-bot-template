@@ -713,7 +713,7 @@ if __name__ == "__main__":
     template_bot = FallTemplateBot2026(
         research_reports_per_question=1,
         predictions_per_research_report=1,
-        llms={"default": GeneralLlm(model="openrouter/nvidia/nemotron-3.5-super-vl:free", temperature=0.3, timeout=160, allowed_tries=2), "summarizer": "openrouter/nvidia/nemotron-3.5-super-vl:free", "researcher": "openrouter/nvidia/nemotron-3.5-super-vl:free", "parser": "openrouter/nvidia/nemotron-3.5-super-vl:free"},
+        llms={"default": GeneralLlm(model="openrouter/nvidia/nemotron-3.5-super-vl:free", temperature=0.3, timeout=160, allowed_tries=2), "summarizer": "openrouter/nvidia/nemotron-3.5-super-vl:free", "researcher": "keenable", "parser": "openrouter/nvidia/nemotron-3.5-super-vl:free"},
         use_research_summary_to_forecast=False,
         publish_reports_to_metaculus=publish_to_metaculus,
         folder_to_save_reports_to=None,
