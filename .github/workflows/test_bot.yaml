@@ -2,6 +2,8 @@ name: Test Bot
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '15 0 24 12 *'
 
 # Add concurrency group to prevent parallel runs
 concurrency:
@@ -14,6 +16,9 @@ jobs:
   forecast_job:
     runs-on: ubuntu-latest # determines the machine that will run the job - keep as is
     steps: # sets up the steps that will be run in order
+      - name: Guard one-time retry
+        if: github.event_name == 'schedule'
+        run: test "$(date -u +%F)" = "2026-12-24"
       # setup repository with all necessary dependencies - keep as is
       - name: Check out repository
         uses: actions/checkout@v4
