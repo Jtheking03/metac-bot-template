@@ -713,7 +713,7 @@ if __name__ == "__main__":
     template_bot = FallTemplateBot2026(
         research_reports_per_question=1,
         predictions_per_research_report=1,
-        llms={"default": GeneralLlm(model="openrouter/openrouter/free", temperature=0.3, timeout=160, allowed_tries=2), "summarizer": "openrouter/openrouter/free", "researcher": "openrouter/openrouter/free", "parser": "openrouter/openrouter/free"},
+        llms={"default": GeneralLlm(model="openrouter/prime-intellect/intellect-4:free", temperature=0.3, timeout=160, allowed_tries=2), "summarizer": "openrouter/prime-intellect/intellect-4:free", "researcher": "openrouter/prime-intellect/intellect-4:free", "parser": "openrouter/prime-intellect/intellect-4:free"},
         use_research_summary_to_forecast=False,
         publish_reports_to_metaculus=publish_to_metaculus,
         folder_to_save_reports_to=None,
